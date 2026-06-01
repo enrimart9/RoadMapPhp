@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHP Roadmap — 30 Días</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #222230;
+    --accent: #7c5cfc;
+    --accent2: #fc5c7d;
+    --accent3: #5cf0b4;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --week1: #7c5cfc;
+    --week2: #fc5c7d;
+    --week3: #f0a050;
+    --week4: #5cf0b4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(124,92,252,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,92,252,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 12px;
+    border-radius: 2px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.05;
+    background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 400;
+    max-width: 480px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+  }
+
+  /* PROGRESS BAR */
+  .progress-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .progress-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .progress-bar-wrap {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  .progress-count {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    white-space: nowrap;
+    min-width: 60px;
+    text-align: right;
+  }
+
+  /* WEEK SECTIONS */
+  .week {
+    margin-bottom: 48px;
+  }
+
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .week-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .week-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+  }
+
+  .week-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* DAY CARDS */
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .day-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--day-color, var(--accent));
+    opacity: 0.5;
+    transition: opacity 0.2s;
+  }
+
+  .day-card:hover {
+    border-color: var(--day-color, var(--accent));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  .day-card:hover::before { opacity: 1; }
+
+  .day-card.done {
+    opacity: 0.7;
+  }
+
+  .day-card.done .day-title { text-decoration: line-through; color: var(--muted); }
+
+  .day-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .day-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--day-color, var(--accent));
+    letter-spacing: 1px;
+  }
+
+  .check-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .check-btn:hover { border-color: var(--day-color, var(--accent)); }
+
+  .day-card.done .check-btn {
+    background: var(--day-color, var(--accent));
+    border-color: var(--day-color, var(--accent));
+  }
+
+  .check-icon { display: none; color: #fff; font-size: 12px; font-weight: bold; }
+  .day-card.done .check-icon { display: block; }
+
+  .day-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.3;
+    transition: color 0.2s;
+  }
+
+  .day-topics {
+    list-style: none;
+    margin-bottom: 10px;
+  }
+
+  .day-topics li {
+    font-size: 0.78rem;
+    color: var(--muted);
+    padding: 2px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.4;
+  }
+
+  .day-topics li::before {
+    content: '·';
+    color: var(--day-color, var(--accent));
+    flex-shrink: 0;
+    margin-top: 0px;
+  }
+
+  .practice-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--day-color, var(--accent));
+    background: rgba(124,92,252,0.08);
+    border: 1px solid rgba(124,92,252,0.2);
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-top: 6px;
+  }
+
+  /* RESOURCES */
+  .resources-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-top: 48px;
+  }
+
+  .resources-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .resources-title span {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .resource-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    transition: border-color 0.2s;
+  }
+
+  .resource-item:hover { border-color: var(--accent); }
+
+  .resource-type {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent3);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .resource-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .resource-desc {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* TIPS */
+  .tips-section {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .tip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .tip-icon { font-size: 1.4rem; margin-bottom: 8px; }
+  .tip-title { font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+  .tip-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+
+  @media (max-width: 500px) {
+    .days-grid { grid-template-columns: 1fr; }
+    .progress-section { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="badge">Roadmap · Linux · Sin IA</div>
+    <h1>Aprende PHP<br>en 30 Días</h1>
+    <p class="subtitle">De cero a listo para Laravel — teoría + práctica real, en tu terminal Linux.</p>
+  </header>
+
+  <div class="progress-section">
+    <span class="progress-label">PROGRESO</span>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+    <span class="progress-count" id="progressCount">0 / 30</span>
+  </div>
+
+  <div id="roadmap"></div>
+
+  <div class="resources-section">
+    <div class="resources-title">Recursos recomendados <span>// sin IA</span></div>
+    <div class="resources-grid">
+      <div class="resource-item">
+        <div class="resource-type">📖 Documentación</div>
+        <div class="resource-name">php.net/manual/es</div>
+        <div class="resource-desc">Manual oficial de PHP en español. Tu biblia.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-type">🎥 Video</div>
+        <div class="resource-name">YouTube: Píldoras Informáticas</div>
+        <div class="resource-desc">Curso de PHP desde cero, en español, muy completo.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-type">🎥 Video</div>
+        <div class="resource-name">YouTube: Coders Free</div>
+        <div class="resource-desc">PHP + MySQL con proyectos reales en español.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-type">💻 Práctica</div>
+        <div class="resource-name">Exercism.io — PHP track</div>
+        <div class="resource-desc">Ejercicios con feedback humano, gratis.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-type">💻 Práctica</div>
+        <div class="resource-name">HackerRank — PHP</div>
+        <div class="resource-desc">Problemas progresivos para reforzar lógica.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-type">📖 Libro</div>
+        <div class="resource-name">PHP & MySQL (O'Reilly)</div>
+        <div class="resource-desc">Referencia clásica para backend con PHP.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tips-section">
+    <div class="tip">
+      <div class="tip-icon">🐧</div>
+      <div class="tip-title">Entorno en Linux</div>
+      <div class="tip-desc">Instala con <code>sudo apt install php php-cli</code>. Ejecuta scripts con <code>php archivo.php</code> desde la terminal.</div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">📁</div>
+      <div class="tip-title">Organiza tu código</div>
+      <div class="tip-desc">Crea una carpeta por día: <code>dia01/</code>, <code>dia02/</code>... Guarda todos tus ejercicios ahí.</div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">🔁</div>
+      <div class="tip-title">Repasa siempre</div>
+      <div class="tip-desc">Antes de empezar cada día, dedica 10 min a releer el código del día anterior.</div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">🧪</div>
+      <div class="tip-title">Rompe el código</div>
+      <div class="tip-desc">Modifica los ejemplos intencionalmente para ver qué falla. Así aprende la memoria muscular.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const weeks = [
+  {
+    num: 1,
+    title: "Fundamentos del lenguaje",
+    color: "#7c5cfc",
+    days: [
+      {
+        title: "Entorno y primer script",
+        topics: ["Instalar PHP en Linux (apt)", "php --version en terminal", "Archivo .php básico", "echo y comentarios"],
+        practice: "Imprime tu nombre, edad y OS con echo"
+      },
+      {
+        title: "Variables y tipos de datos",
+        topics: ["String, int, float, bool, null", "var_dump() y gettype()", "Concatenación con ."],
+        practice: "Crea variables de cada tipo y muéstralas"
+      },
+      {
+        title: "Operadores",
+        topics: ["Aritméticos: +, -, *, /, %", "Comparación: ==, ===, !=, <, >", "Lógicos: &&, ||, !"],
+        practice: "Calculadora básica: suma, resta, mul, div"
+      },
+      {
+        title: "Condicionales",
+        topics: ["if / else / elseif", "Operador ternario ?:", "switch / case"],
+        practice: "Programa que diga si un número es par, impar o cero"
+      },
+      {
+        title: "Bucles — parte 1",
+        topics: ["while y do...while", "Contador e iterador", "break y continue"],
+        practice: "Tabla de multiplicar del 1 al 10 con while"
+      },
+      {
+        title: "Bucles — parte 2",
+        topics: ["for clásico", "foreach", "Cuándo usar cada uno"],
+        practice: "FizzBuzz del 1 al 50 con for"
+      },
+      {
+        title: "Repaso semana 1",
+        topics: ["Revisa todos los ejercicios anteriores", "Refactoriza código repetido", "Documenta con comentarios"],
+        practice: "Mini-proyecto: Calculadora de IMC por terminal"
+      }
+    ]
+  },
+  {
+    num: 2,
+    title: "Arrays, Funciones y Strings",
+    color: "#fc5c7d",
+    days: [
+      {
+        title: "Arrays indexados",
+        topics: ["Crear y acceder a arrays", "count(), array_push(), array_pop()", "Iterar con foreach"],
+        practice: "Lista de 5 frutas, imprímelas en orden y en reverso"
+      },
+      {
+        title: "Arrays asociativos",
+        topics: ["Clave => valor", "isset(), unset()", "array_keys(), array_values()"],
+        practice: "Perfil de usuario como array asociativo"
+      },
+      {
+        title: "Arrays multidimensionales",
+        topics: ["Array de arrays", "Acceso con [][] ", "Iterar con foreach anidado"],
+        practice: "Lista de 3 productos con nombre, precio, stock"
+      },
+      {
+        title: "Funciones propias",
+        topics: ["function nombre(params)", "return", "Ámbito de variables (scope)"],
+        practice: "Funciones: calcular área círculo, cuadrado, triángulo"
+      },
+      {
+        title: "Funciones avanzadas",
+        topics: ["Parámetros por defecto", "Funciones anónimas (closures)", "Pasar funciones como argumento"],
+        practice: "Función que filtra un array según condición"
+      },
+      {
+        title: "Manipulación de strings",
+        topics: ["strlen, strtolower, strtoupper", "str_replace, substr, strpos", "trim, explode, implode"],
+        practice: "Validador de email básico sin regex"
+      },
+      {
+        title: "Repaso semana 2",
+        topics: ["Combina arrays + funciones + strings", "Limpia y documenta el código"],
+        practice: "Agenda de contactos por terminal (agregar, listar, buscar)"
+      }
+    ]
+  },
+  {
+    num: 3,
+    title: "POO y Manejo de Archivos",
+    color: "#f0a050",
+    days: [
+      {
+        title: "Introducción a POO",
+        topics: ["Clase y objeto", "Propiedades y métodos", "new Clase()"],
+        practice: "Clase Persona con nombre y edad, método presentarse()"
+      },
+      {
+        title: "Constructores y acceso",
+        topics: ["__construct()", "public, private, protected", "Getters y setters"],
+        practice: "Clase CuentaBancaria: depositar, retirar, ver saldo"
+      },
+      {
+        title: "Herencia",
+        topics: ["extends", "parent::__construct()", "Sobrescribir métodos"],
+        practice: "Clase Animal → Dog y Cat con sonido propio"
+      },
+      {
+        title: "Interfaces y abstracción",
+        topics: ["interface e implements", "abstract class", "Polimorfismo básico"],
+        practice: "Interface Figura con método area() en Circle y Square"
+      },
+      {
+        title: "Manejo de archivos",
+        topics: ["fopen, fread, fwrite, fclose", "file_get_contents, file_put_contents", "file_exists, unlink"],
+        practice: "Diario de texto: escribir y leer entradas en .txt"
+      },
+      {
+        title: "JSON y serialización",
+        topics: ["json_encode() y json_decode()", "Guardar datos en .json", "Leer y modificar JSON"],
+        practice: "Guardar la agenda de contactos en un archivo JSON"
+      },
+      {
+        title: "Repaso semana 3",
+        topics: ["POO + archivos combinados", "Organizar en múltiples clases"],
+        practice: "Sistema de inventario: agregar/listar/guardar productos en JSON"
+      }
+    ]
+  },
+  {
+    num: 4,
+    title: "Base de datos y Proyecto Final",
+    color: "#5cf0b4",
+    days: [
+      {
+        title: "PHP + MySQL básico",
+        topics: ["Instalar MySQL en Linux", "Conectar con mysqli o PDO", "Ejecutar SELECT"],
+        practice: "Conectar a una BD y listar registros de una tabla"
+      },
+      {
+        title: "CRUD — Create y Read",
+        topics: ["INSERT INTO con PHP", "SELECT con filtros WHERE", "Mostrar resultados en terminal"],
+        practice: "Insertar y listar usuarios desde terminal"
+      },
+      {
+        title: "CRUD — Update y Delete",
+        topics: ["UPDATE SET con condición", "DELETE WHERE", "Sentencias preparadas (prepared statements)"],
+        practice: "Editar y eliminar usuarios desde terminal"
+      },
+      {
+        title: "Seguridad básica",
+        topics: ["SQL Injection: qué es y cómo evitarlo", "Prepared statements con PDO", "htmlspecialchars()"],
+        practice: "Refactoriza el CRUD anterior usando PDO seguro"
+      },
+      {
+        title: "Namespaces y autoload",
+        topics: ["namespace MiApp\\Models", "use para importar", "spl_autoload_register()"],
+        practice: "Organizar clases del inventario en namespaces"
+      },
+      {
+        title: "Manejo de errores",
+        topics: ["try / catch / finally", "Exception y tipos custom", "set_error_handler()"],
+        practice: "Agregar manejo de excepciones al sistema de BD"
+      },
+      {
+        title: "Proyecto Final — Día 1",
+        topics: ["Sistema de gestión de tareas (To-Do)", "CRUD completo con MySQL", "Clases: Task, Database, TaskRepository"],
+        practice: "Implementar crear tarea y listar todas"
+      },
+      {
+        title: "Proyecto Final — Día 2",
+        topics: ["Marcar tarea como completada", "Filtrar por estado", "Eliminar tareas"],
+        practice: "Completar el CRUD del sistema de tareas"
+      },
+      {
+        title: "Proyecto Final — Día 3",
+        topics: ["Refactorizar con POO limpia", "Manejo de errores completo", "Documentar con comentarios PHPDoc"],
+        practice: "Pulir, documentar y probar todos los casos borde"
+      }
+    ]
+  }
+];
+
+// Load state
+const state = JSON.parse(localStorage.getItem('phpRoadmapState') || '{}');
+
+function saveState() {
+  localStorage.setItem('phpRoadmapState', JSON.stringify(state));
+}
+
+function updateProgress() {
+  const total = weeks.reduce((sum, w) => sum + w.days.length, 0);
+  const done = Object.values(state).filter(Boolean).length;
+  const pct = (done / total) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressCount').textContent = done + ' / ' + total;
+}
+
+function render() {
+  const container = document.getElementById('roadmap');
+  let html = '';
+  let globalDay = 0;
+
+  weeks.forEach(week => {
+    html += `<div class="week">
+      <div class="week-header">
+        <span class="week-number">Semana ${week.num}</span>
+        <span class="week-title" style="color:${week.color}">${week.title}</span>
+        <div class="week-line"></div>
+      </div>
+      <div class="days-grid">`;
+
+    week.days.forEach(day => {
+      globalDay++;
+      const id = `day${globalDay}`;
+      const done = state[id] || false;
+      const topicsHtml = day.topics.map(t => `<li>${t}</li>`).join('');
+
+      html += `<div class="day-card ${done ? 'done' : ''}" style="--day-color:${week.color}" data-id="${id}">
+        <div class="day-top">
+          <span class="day-num">DÍA ${String(globalDay).padStart(2,'0')}</span>
+          <button class="check-btn" onclick="toggle('${id}', event)">
+            <span class="check-icon">✓</span>
+          </button>
+        </div>
+        <div class="day-title">${day.title}</div>
+        <ul class="day-topics">${topicsHtml}</ul>
+        <div class="practice-tag">⚡ ${day.practice}</div>
+      </div>`;
+    });
+
+    html += `</div></div>`;
+  });
+
+  container.innerHTML = html;
+  updateProgress();
+}
+
+function toggle(id, event) {
+  event.stopPropagation();
+  state[id] = !state[id];
+  saveState();
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
